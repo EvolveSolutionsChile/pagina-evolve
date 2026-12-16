@@ -31,9 +31,17 @@
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    mobileNavToggleBtn.setAttribute('aria-expanded', document.querySelector('body').classList.contains('mobile-nav-active') ? 'true' : 'false');
   }
   if (mobileNavToggleBtn) {
+    mobileNavToggleBtn.setAttribute('aria-expanded', 'false');
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+    mobileNavToggleBtn.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        mobileNavToogle();
+      }
+    });
   }
 
   /**
@@ -283,5 +291,55 @@
   }
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
+
+  /**
+   * Services internal navigation scrollspy
+   */
+  const serviceJumpNav = document.querySelector('.service-jump-nav');
+
+  if (serviceJumpNav) {
+    const serviceJumpLinks = serviceJumpNav.querySelectorAll('a[href^="#"]');
+    const serviceSections = Array.from(serviceJumpLinks)
+      .map(link => document.querySelector(link.hash))
+      .filter(Boolean);
+    let activeServiceId = '';
+    let serviceSpyTicking = false;
+
+    const updateServiceJumpNav = () => {
+      const headerHeight = document.querySelector('#header')?.offsetHeight || 0;
+      const markerPosition = window.scrollY + headerHeight + serviceJumpNav.offsetHeight + 40;
+      const activeSection = serviceSections.find(section =>
+        markerPosition >= section.offsetTop &&
+        markerPosition < section.offsetTop + section.offsetHeight
+      );
+      const nextActiveId = activeSection?.id || '';
+
+      if (nextActiveId !== activeServiceId) {
+        serviceJumpLinks.forEach(link => {
+          const isActive = link.hash === `#${nextActiveId}`;
+          link.classList.toggle('active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        activeServiceId = nextActiveId;
+      }
+
+      serviceSpyTicking = false;
+    };
+
+    const requestServiceJumpUpdate = () => {
+      if (!serviceSpyTicking) {
+        window.requestAnimationFrame(updateServiceJumpNav);
+        serviceSpyTicking = true;
+      }
+    };
+
+    window.addEventListener('load', updateServiceJumpNav);
+    window.addEventListener('hashchange', updateServiceJumpNav);
+    document.addEventListener('scroll', requestServiceJumpUpdate, { passive: true });
+  }
 
 })();
