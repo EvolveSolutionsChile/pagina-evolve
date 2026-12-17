@@ -474,8 +474,8 @@ h6 {
     display: block;
   }
 
-  /* Keep the fixed mobile panel anchored to the viewport after scrolling. */
-  .scrolled.mobile-nav-active .header {
+  /* Avoid a fixed-position containing block while preserving the menu transition. */
+  .scrolled .header {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
