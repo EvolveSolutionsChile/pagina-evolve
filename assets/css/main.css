@@ -473,6 +473,12 @@ h6 {
   .mobile-nav-active .navmenu>ul {
     display: block;
   }
+
+  /* Keep the fixed mobile panel anchored to the viewport after scrolling. */
+  .scrolled.mobile-nav-active .header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /*--------------------------------------------------------------
