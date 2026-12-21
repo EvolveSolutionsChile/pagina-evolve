@@ -68,6 +68,20 @@
     });
   });
 
+  const languageSwitcher = document.querySelector('.language-switcher');
+  if (languageSwitcher) {
+    document.addEventListener('click', (event) => {
+      if (!languageSwitcher.contains(event.target)) languageSwitcher.removeAttribute('open');
+    });
+
+    languageSwitcher.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        languageSwitcher.removeAttribute('open');
+        languageSwitcher.querySelector('summary').focus();
+      }
+    });
+  }
+
   /**
    * Preloader
    */
@@ -117,6 +131,31 @@
 
   const contactForm = document.querySelector('#contact-form');
   if (contactForm) {
+    const locale = document.documentElement.lang.split('-')[0];
+    const formMessages = {
+      es: {
+        sending: 'Enviando mensaje',
+        success: '¡Gracias por escribirnos! Hemos recibido tu mensaje y nos pondremos en contacto contigo a la brevedad.',
+        error: 'No hemos podido enviar tu mensaje. Por favor, inténtalo nuevamente.',
+        fallback: 'No fue posible enviar tu mensaje.',
+        submit: 'Enviar mensaje'
+      },
+      en: {
+        sending: 'Sending message',
+        success: 'Thank you for contacting us! We have received your message and will get back to you shortly.',
+        error: 'We could not send your message. Please try again.',
+        fallback: 'Your message could not be sent.',
+        submit: 'Send message'
+      },
+      ca: {
+        sending: 'Enviant el missatge',
+        success: "Gràcies per escriure'ns! Hem rebut el teu missatge i ens posarem en contacte amb tu ben aviat.",
+        error: 'No hem pogut enviar el teu missatge. Torna-ho a provar, si us plau.',
+        fallback: "No s'ha pogut enviar el teu missatge.",
+        submit: 'Envia el missatge'
+      }
+    };
+    const messages = formMessages[locale] || formMessages.es;
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const formAlert = contactForm.querySelector('#contact-form-alert');
     const alertIcon = formAlert.querySelector('.contact-form-alert-icon');
@@ -136,7 +175,7 @@
 
       formAlert.classList.add('d-none');
       submitButton.disabled = true;
-      submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Enviando mensaje';
+      submitButton.innerHTML = `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>${messages.sending}`;
 
       try {
         const response = await fetch(contactForm.action, {
@@ -149,19 +188,19 @@
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-          throw new Error(result.message || 'No fue posible enviar tu mensaje.');
+          throw new Error(result.message || messages.fallback);
         }
 
-        showFormAlert('success', '¡Gracias por escribirnos! Hemos recibido tu mensaje y nos pondremos en contacto contigo a la brevedad.');
+        showFormAlert('success', messages.success);
         contactForm.reset();
         if (window.hcaptcha) {
           window.hcaptcha.reset();
         }
       } catch (error) {
-        showFormAlert('error', error.message || 'No hemos podido enviar tu mensaje. Por favor, inténtalo nuevamente.');
+        showFormAlert('error', error.message || messages.error);
       } finally {
         submitButton.disabled = false;
-        submitButton.innerHTML = 'Enviar mensaje <i class="bi bi-send-fill ms-2"></i>';
+        submitButton.innerHTML = `${messages.submit} <i class="bi bi-send-fill ms-2"></i>`;
       }
     });
   }

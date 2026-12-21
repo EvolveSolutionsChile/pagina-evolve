@@ -152,6 +152,90 @@ h6 {
   z-index: 997;
 }
 
+.language-switcher {
+  position: absolute;
+  top: 0;
+  right: calc(20px - (100vw - 100%) / 2);
+  margin: 0;
+  z-index: 999;
+  color: var(--nav-color);
+  font-family: var(--nav-font);
+  font-size: 13px;
+}
+
+.language-switcher summary {
+  min-width: 58px;
+  min-height: 28px;
+  padding: 4px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 35%);
+  border-radius: 999px;
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent-color), transparent 86%),
+      color-mix(in srgb, var(--accent-secondary-color), transparent 92%));
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+}
+
+.language-switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-switcher summary:hover,
+.language-switcher[open] summary {
+  color: var(--contrast-color);
+  border-color: var(--accent-secondary-color);
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent-color), transparent 68%),
+      color-mix(in srgb, var(--accent-secondary-color), transparent 78%));
+}
+
+.language-switcher summary i {
+  font-size: 14px;
+  line-height: 1;
+  color: var(--accent-secondary-color);
+}
+
+.language-switcher .language-current {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.language-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  min-width: 132px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 45%);
+  border-radius: 10px;
+  background: var(--nav-dropdown-background-color);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.language-options a {
+  padding: 7px 9px;
+  display: block;
+  border-radius: 7px;
+  color: var(--nav-dropdown-color);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.language-options a:hover,
+.language-options a.active {
+  color: var(--contrast-color);
+  background: linear-gradient(90deg,
+      color-mix(in srgb, var(--accent-color), transparent 38%),
+      color-mix(in srgb, var(--accent-secondary-color), transparent 78%));
+}
+
 .header .logo {
   line-height: 1;
 }
@@ -223,6 +307,27 @@ h6 {
 
   .header .navmenu {
     order: 3;
+  }
+
+  .header .language-switcher {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 0 8px;
+    font-size: 11px;
+  }
+
+  .header .language-switcher summary {
+    min-width: 48px;
+    min-height: 22px;
+    height: 22px;
+    padding: 2px 7px;
+    gap: 5px;
+  }
+
+  .header .language-switcher summary i {
+    font-size: 12px;
   }
 }
 
@@ -346,6 +451,7 @@ h6 {
     left: -100%;
     visibility: visible;
   }
+
 }
 
 /* Navmenu - Mobile */
@@ -446,6 +552,11 @@ h6 {
   .navmenu .dropdown>.dropdown-active {
     display: block;
     background-color: rgba(33, 37, 41, 0.03);
+  }
+
+  .mobile-nav-active .language-switcher {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .mobile-nav-active {
