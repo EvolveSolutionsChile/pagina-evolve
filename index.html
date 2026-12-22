@@ -11,6 +11,33 @@
   <meta name="author" content="Evolve Solutions">
   <meta name="theme-color" content="#070708">
 
+  <script>
+    (() => {
+      if (!['/', '/index.html'].includes(window.location.pathname)) return;
+      if (/bot|crawler|spider|googlebot|bingbot|slurp|duckduckbot/i.test(navigator.userAgent)) return;
+
+      const routes = { en: '/en/', ca: '/ca/' };
+      let language;
+
+      try {
+        language = localStorage.getItem('evolve-language');
+      } catch (error) {
+        language = null;
+      }
+
+      if (!language) {
+        const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+        language = browserLanguages
+          .map((locale) => locale?.toLowerCase().split('-')[0])
+          .find((locale) => ['es', 'en', 'ca'].includes(locale));
+      }
+
+      if (routes[language]) {
+        window.location.replace(`${routes[language]}${window.location.search}${window.location.hash}`);
+      }
+    })();
+  </script>
+
   <link rel="canonical" href="https://evolvesolutions.cl/">
   <link rel="alternate" hreflang="es" href="https://evolvesolutions.cl/">
   <link rel="alternate" hreflang="en" href="https://evolvesolutions.cl/en/">
@@ -218,6 +245,49 @@
           </div>
         </div>
 
+      </div>
+
+      <div class="container founder-team" data-aos="fade-up">
+        <div class="founder-team-heading text-center">
+          <span class="content-eyebrow">Las personas detrás de Evolve</span>
+          <h3>Nuestro equipo fundador</h3>
+          <p>Experiencia tecnológica, visión estratégica y desarrollo de software unidos para construir soluciones que generan valor.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <article class="founder-card">
+              <div class="founder-photo"><img src="assets/img/equipo/cesar_evolve.png" alt="César Osses, fundador y CTO de Evolve Solutions" loading="lazy"></div>
+              <div class="founder-card-body">
+                <h4>César Osses</h4>
+                <span class="founder-role">Fundador y CTO</span>
+                <p>Tech Lead con más de 7 años de experiencia liderando y construyendo soluciones digitales, desde su arquitectura y desarrollo hasta su puesta en producción. Integra visión tecnológica y de negocio para transformar necesidades complejas en soluciones robustas, escalables y sostenibles.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <article class="founder-card">
+              <div class="founder-photo"><img src="assets/img/equipo/luis_evolve.png" alt="Luis Meneses, fundador y CEO de Evolve Solutions" loading="lazy"></div>
+              <div class="founder-card-body">
+                <h4>Luis Meneses</h4>
+                <span class="founder-role">Fundador y CEO</span>
+                <p>Consultor en transformación digital, gestión del cambio e inteligencia artificial generativa, con más de 20 años de experiencia y trayectoria docente universitaria. Combina diseño, agilidad y aprendizaje para impulsar equipos y organizaciones.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <article class="founder-card">
+              <div class="founder-photo"><img src="assets/img/equipo/jose_evolve.png" alt="José Ramirez, fundador y desarrollador de software de Evolve Solutions" loading="lazy"></div>
+              <div class="founder-card-body">
+                <h4>José Ramirez</h4>
+                <span class="founder-role">Fundador y desarrollador de software</span>
+                <p>Desarrollador de software enfocado en tecnologías web, con experiencia en proyectos full-stack y formación continua en desarrollo digital. Combina programación, diseño y experiencia de usuario para crear soluciones útiles y escalables.</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
 
     </section><!-- /About Section -->

@@ -70,6 +70,16 @@
 
   const languageSwitcher = document.querySelector('.language-switcher');
   if (languageSwitcher) {
+    languageSwitcher.querySelectorAll('.language-options a[lang]').forEach((languageLink) => {
+      languageLink.addEventListener('click', () => {
+        try {
+          localStorage.setItem('evolve-language', languageLink.lang);
+        } catch (error) {
+          // Navigation still works when browser storage is unavailable.
+        }
+      });
+    });
+
     document.addEventListener('click', (event) => {
       if (!languageSwitcher.contains(event.target)) languageSwitcher.removeAttribute('open');
     });
