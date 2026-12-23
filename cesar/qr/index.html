@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mi QR | Evolve Solutions</title>
+  <title>César Osses | QR Evolve Solutions</title>
   <meta name="description" content="Tarjeta QR de César Osses Cárcamo en Evolve Solutions.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#06102d">
@@ -18,15 +18,34 @@
   <link rel="manifest" href="/cesar/qr/manifest.webmanifest">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/business-card.css" rel="stylesheet">
   <link href="/assets/css/qr-card.css" rel="stylesheet">
 </head>
 <body>
-  <main class="qr-page">
-    <section class="qr-content" aria-label="Tarjeta QR de César Osses Cárcamo">
-      <img class="qr-card-image" src="/assets/img/equipo/cards/tarjeta_qr_cesar.png" alt="Tarjeta de presentación con código QR de César Osses Cárcamo" width="1080" height="1350">
-      <a class="digital-card-link" href="/cesar/">Ver mi tarjeta digital</a>
-    </section>
+  <main class="business-card-page">
+    <article class="digital-business-card qr-business-card" aria-labelledby="qr-name">
+      <div class="card-brand-block">
+        <a class="card-brand" href="https://evolvesolutions.cl" aria-label="Visitar Evolve Solutions">
+          <img src="/assets/img/logos/logo_sin_slogan.png" alt="Evolve Solutions" width="2172" height="724">
+        </a>
+        <p class="card-brand-slogan">Soluciones digitales para la <span>evolución</span> de tu organización.</p>
+      </div>
+      <header class="card-identity">
+        <h1 class="card-name" id="qr-name">César Osses Cárcamo</h1>
+        <p class="card-role">Co-founder &amp; CTO</p>
+      </header>
+      <div class="card-contact-details" aria-label="Datos de contacto">
+        <a class="card-contact-link" href="mailto:cesar.osses@evolvesolutions.cl"><i class="bi bi-envelope" aria-hidden="true"></i><span>cesar.osses@evolvesolutions.cl</span></a>
+        <a class="card-contact-link" href="https://wa.me/56950952386" aria-label="Abrir WhatsApp con César Osses Cárcamo"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>+56950952386</span></a>
+      </div>
+      <div class="qr-code-block">
+        <div class="qr-code-panel"><img class="qr-code" src="/assets/img/equipo/cards/qr_cesar.png" alt="Código QR de César Osses Cárcamo" width="820" height="820"></div>
+        <p class="qr-instruction">Escanea para guardar mi contacto</p>
+        <a class="digital-card-link" href="/cesar/"><i class="bi bi-person-vcard" aria-hidden="true"></i><span>Ver mi tarjeta digital</span></a>
+      </div>
+    </article>
   </main>
 </body>
 </html>
