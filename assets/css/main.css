@@ -1468,6 +1468,12 @@ section,
   line-height: 1.7;
 }
 
+.founder-team>.row {
+  max-width: 920px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .founder-card {
   height: 100%;
   overflow: hidden;
@@ -1509,7 +1515,7 @@ section,
 
 .founder-card-body {
   flex: 1;
-  padding: 26px 26px 30px;
+  padding: 22px 22px 26px;
 }
 
 .founder-card-body h4 {
