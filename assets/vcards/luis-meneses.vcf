@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Meneses Freitte;Luis;;;
+FN:Luis Meneses Freitte
+ORG:Evolve Solutions
+TITLE:Co-founder & CEO
+TEL;TYPE=CELL,VOICE:+56999178457
+EMAIL;TYPE=INTERNET,WORK:luis.meneses@evolvesolutions.cl
+URL:https://evolvesolutions.cl
+item1.URL:https://www.linkedin.com/in/lmenesesf/
+item1.X-ABLabel:LinkedIn
+END:VCARD

@@ -1,0 +1,18 @@
+{
+  "name": "Mi QR | Evolve Solutions - César",
+  "short_name": "Mi QR Evolve",
+  "id": "/cesar/qr/",
+  "start_url": "/cesar/qr/",
+  "scope": "/cesar/qr/",
+  "display": "standalone",
+  "background_color": "#030817",
+  "theme_color": "#06102d",
+  "icons": [
+    {
+      "src": "/assets/img/logos/favicon-google.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

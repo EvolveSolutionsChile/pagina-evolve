@@ -1,0 +1,18 @@
+{
+  "name": "Mi QR | Evolve Solutions - José",
+  "short_name": "Mi QR Evolve",
+  "id": "/jose/qr/",
+  "start_url": "/jose/qr/",
+  "scope": "/jose/qr/",
+  "display": "standalone",
+  "background_color": "#030817",
+  "theme_color": "#06102d",
+  "icons": [
+    {
+      "src": "/assets/img/logos/favicon-google.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

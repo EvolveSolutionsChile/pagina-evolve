@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ramírez Ibarra;José;;;
+FN:José Ramírez Ibarra
+ORG:Evolve Solutions
+TITLE:Co-Founder & Desarrollador de Software
+TEL;TYPE=CELL,VOICE:+56991247792
+EMAIL;TYPE=INTERNET,WORK:jose.ramirez@evolvesolutions.cl
+URL:https://evolvesolutions.cl
+item1.URL:https://www.linkedin.com/in/jose-ramirez-ibarra/
+item1.X-ABLabel:LinkedIn
+END:VCARD

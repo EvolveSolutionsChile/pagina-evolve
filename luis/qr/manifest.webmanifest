@@ -1,0 +1,18 @@
+{
+  "name": "Mi QR | Evolve Solutions - Luis",
+  "short_name": "Mi QR Evolve",
+  "id": "/luis/qr/",
+  "start_url": "/luis/qr/",
+  "scope": "/luis/qr/",
+  "display": "standalone",
+  "background_color": "#030817",
+  "theme_color": "#06102d",
+  "icons": [
+    {
+      "src": "/assets/img/logos/favicon-google.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

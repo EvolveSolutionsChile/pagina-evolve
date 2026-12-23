@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Osses Cárcamo;César;;;
+FN:César Osses Cárcamo
+ORG:Evolve Solutions
+TITLE:Co-founder & CTO
+TEL;TYPE=CELL,VOICE:+56950952386
+EMAIL;TYPE=INTERNET,WORK:cesar.osses@evolvesolutions.cl
+URL:https://evolvesolutions.cl
+item1.URL:https://www.linkedin.com/in/cesarossesc/
+item1.X-ABLabel:LinkedIn
+END:VCARD

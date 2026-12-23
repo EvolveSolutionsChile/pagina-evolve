@@ -1,0 +1,297 @@
+:root {
+  --card-navy: #06102d;
+  --card-navy-deep: #030817;
+  --card-surface: rgba(10, 23, 58, 0.92);
+  --card-text: rgba(255, 255, 255, 0.78);
+  --card-heading: #ffffff;
+  --card-blue: #087bff;
+  --card-cyan: #00dce6;
+  --card-border: rgba(0, 220, 230, 0.24);
+  --card-font: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --card-heading-font: "Montserrat", sans-serif;
+  --card-ui-font: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--card-navy-deep);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  color: var(--card-text);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(0, 220, 230, 0.16), transparent 32%),
+    radial-gradient(circle at 88% 92%, rgba(8, 123, 255, 0.24), transparent 38%),
+    linear-gradient(155deg, var(--card-navy) 0%, var(--card-navy-deep) 72%);
+  font-family: var(--card-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 82%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.business-card-page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.digital-business-card {
+  width: min(100%, 460px);
+  padding: clamp(24px, 6vw, 36px);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--card-border);
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    var(--card-surface);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.44), 0 0 46px rgba(8, 123, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.digital-business-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-cyan), var(--card-blue), transparent);
+}
+
+.card-brand-block {
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.card-brand-block::after {
+  content: "";
+  width: 92px;
+  height: 4px;
+  margin: 20px auto 24px;
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--card-cyan), color-mix(in srgb, var(--card-cyan), var(--card-blue) 44%));
+}
+
+.card-brand {
+  width: min(100%, 310px);
+  margin: 0 auto 11px;
+  display: block;
+}
+
+.card-brand img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-brand-slogan {
+  max-width: 340px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.card-brand-slogan span {
+  color: var(--card-cyan);
+  font-weight: 600;
+}
+
+.card-identity {
+  text-align: center;
+}
+
+.card-name {
+  margin: 0;
+  color: var(--card-heading);
+  font-family: var(--card-heading-font);
+  font-size: clamp(1.7rem, 7.5vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.card-role {
+  margin: 10px 0 0;
+  color: color-mix(in srgb, var(--card-text), white 8%);
+  font-family: var(--card-ui-font);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.card-contact-details {
+  margin: 24px 0;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.card-contact-link {
+  min-height: 36px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--card-ui-font);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.card-contact-link i {
+  flex: 0 0 auto;
+  color: var(--card-cyan);
+  font-size: 1rem;
+}
+
+.card-contact-link:hover,
+.card-contact-link:focus-visible {
+  color: var(--card-heading);
+  background: rgba(0, 220, 230, 0.07);
+}
+
+.save-contact-button {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(0, 220, 230, 0.55);
+  border-radius: 14px;
+  background: linear-gradient(120deg, var(--card-blue), #1967ff 58%, var(--card-cyan));
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(8, 123, 255, 0.28);
+  font-family: var(--card-ui-font);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.save-contact-button:hover,
+.save-contact-button:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 18px 40px rgba(8, 123, 255, 0.38);
+}
+
+.card-actions {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.card-action {
+  min-width: 0;
+  min-height: 66px;
+  padding: 9px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--card-ui-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.card-action i {
+  color: var(--card-cyan);
+  font-size: 1.18rem;
+}
+
+.card-action:hover,
+.card-action:focus-visible {
+  transform: translateY(-2px);
+  color: #ffffff;
+  border-color: rgba(0, 220, 230, 0.42);
+  background: rgba(8, 123, 255, 0.1);
+}
+
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--card-cyan), transparent 22%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+  .business-card-page {
+    padding: 10px;
+  }
+
+  .digital-business-card {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .card-brand {
+    width: min(100%, 265px);
+    margin-bottom: 9px;
+  }
+
+  .card-brand-block::after {
+    margin-top: 16px;
+    margin-bottom: 19px;
+  }
+
+  .card-contact-details {
+    margin: 18px 0;
+  }
+
+  .card-actions {
+    gap: 6px;
+  }
+
+  .card-action {
+    min-height: 62px;
+    font-size: 0.68rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
